@@ -13,6 +13,8 @@ VS Code / Cursor 扩展：**国际化辅助**（Inlay Hint、自动补全）+ **
 - 在 **JavaScript / TypeScript** 中，对配置的国际化方法名（默认 `t`）做 **Inlay Hint** 与 **自动补全**。
 - 支持按后缀扫描 **`.properties`**、**`.json`** 等国际化资源（见设置 `fineI18nTool.i18nFileSuffix`）。
 - 保存 `.properties` 时会刷新内存中的词条映射。
+- 在 ff-webui 根目录打开工作区，在该项目的 `.vscode/settings.json` 加入 `"fineI18nTool.sortOnSave": true`。保存 `assets/locale/**/*.properties` 时，扩展将编辑器当前文本交给项目的 `libs/governance/intl.sort.mjs` 导出的 `sortProperties(text)`，用返回值完成本次保存。语言范围不受提示用的 `i18nFileSuffix` 限制。
+- 仅在信任项目脚本时启用。扩展只在受信任的本地文件工作区加载该模块。脚本缺失或执行失败时保留原文，异常可在扩展宿主日志中查看。更新排序脚本后请重新加载窗口。
 
 ### 2. Icon Font Hint
 
@@ -75,6 +77,7 @@ pnpm run package:vsix   # 先 webpack，再打 VSIX（使用 --no-dependencies�
 | 配置项 | 说明 |
 |--------|------|
 | `fineI18nTool.i18nFileSuffix` | 国际化文件后缀，多个用英文逗号分隔，例如 `_zh_CN.properties, zh_CN.json`。 |
+| `fineI18nTool.sortOnSave` | 保存时复用当前项目的国际化排序函数，默认关闭。 |
 | `fineI18nTool.i18nFuncName` | 代码里国际化方法名，默认 `t`。 |
 
 ### 图标提示（`fineI18nTool.icon_font_hint.*`）

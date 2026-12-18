@@ -6,6 +6,8 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+- 增加 `fineI18nTool.sortOnSave`，支持保存前复用工作区的国际化资源排序规则。
+
 ## [0.0.9]
 
 - 增加 Feishu Branch Lens：解析任务编号分支，通过 Feishu Project MCP 查询标题，并支持标题搜索与分支切换

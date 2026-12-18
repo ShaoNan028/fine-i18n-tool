@@ -22,6 +22,7 @@
         }
     },
     "activationEvents": [
+        "onLanguage:properties",
         "onLanguage:javascript",
         "onLanguage:typescript",
         "onCommand:feishuBranchLens.show",
@@ -76,6 +77,12 @@
             {
                 "title": "fine-i18n-tool",
                 "properties": {
+                    "fineI18nTool.sortOnSave": {
+                        "type": "boolean",
+                        "default": false,
+                        "scope": "resource",
+                        "description": "在受信任的本地工作区保存 assets/locale 下的 .properties 文件时，调用该项目的 libs/governance/intl.sort.mjs 排序。"
+                    },
                     "fineI18nTool.i18nFileSuffix": {
                         "type": "string",
                         "default": "zh_CN.properties, zh_CN.json",
